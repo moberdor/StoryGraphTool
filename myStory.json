@@ -1,58 +1,102 @@
 {
-    "Title": "Campus Life on the West Side",
-    "Credits": "Created by Adam Smith (amsmith@ucsc.edu).",
-    "InitialLocation": "Kresge",
+    "Title": "Sector 7",
+    "Credits": "Created by Marcus Oberdorfer for CMPM 120.",
+    "Intro": "<p>You wake up on cold concrete. The sky is orange and hazy. You don't remember how you got here.</p>",
+    "InitialLocation": "Alleyway",
+    "Variables": {
+        "hasKeycard": false
+    },
     "Locations": {
-        "Kresge": {
-            "Body": "This is Kresge College, lots of nice trees.",
+        "Alleyway": {
+            "Body": "A narrow alley between two collapsed brick buildings. A fire escape hangs above you at a bad angle. It looks ready to come down.",
             "Choices": [
+                { "Text": "Climb out to Townhouse Row", "Target": "Townhouse Row" },
+                { "Text": "Head south to the Railway", "Target": "Industrial Railway" }
+            ]
+        },
+        "Townhouse Row": {
+            "Body": "A row of old houses. This used to be a nice street. Most of the windows are broken and a few of the doors are missing. A kid's bike is dumped in the bushes out front.",
+            "Choices": [
+                { "Text": "Back to the Alleyway", "Target": "Alleyway" },
+                { "Text": "East to the Farm", "Target": "Farm" },
+                { "Text": "Cut through to the Factory", "Target": "Abandoned Factory" }
+            ]
+        },
+        "Farm": {
+            "Body": "Overgrown corn fields stretch past the fence. A rusted tractor is sitting in the middle of the nearest field with its door left open. It's too quiet out here.",
+            "Choices": [
+                { "Text": "Back to Townhouse Row", "Target": "Townhouse Row" },
+                { "Text": "Gravel road to the Warehouse", "Target": "Warehouse" }
+            ]
+        },
+        "Industrial Railway": {
+            "Body": "Train tracks run off into the haze. A few freight cars sit derailed and already picked clean. Someone scratched DON'T DRINK into the side of a tanker in huge letters.",
+            "Choices": [
+                { "Text": "Back to the Alleyway", "Target": "Alleyway" },
+                { "Text": "Cross the yard to the Factory", "Target": "Abandoned Factory" },
+                { "Text": "Follow the path to the Office Building", "Target": "Office Building" }
+            ]
+        },
+        "Abandoned Factory": {
+            "Body": "Cracked concrete and bent rebar. The conveyor belt stopped halfway through whatever it was doing. Someone painted a red X over the Kessler logo on the wall, hard enough that the paint ran.",
+            "Choices": [
+                { "Text": "Up the road to Townhouse Row", "Target": "Townhouse Row" },
+                { "Text": "Across the yard to the Railway", "Target": "Industrial Railway" },
+                { "Text": "Through the gate to the Warehouse", "Target": "Warehouse" },
+                { "Text": "Down the lane to the Military Checkpoint", "Target": "Military Checkpoint" }
+            ]
+        },
+        "Warehouse": {
+            "Body": "Empty pallets stacked against the walls. The whole place smells like rust.",
+            "Choices": [
+                { "Text": "Back to the Farm", "Target": "Farm" },
+                { "Text": "Back to the Factory", "Target": "Abandoned Factory" },
+                { "Text": "Out the loading bay to the Lab Entrance", "Target": "Lab Entrance" }
+            ]
+        },
+        "Office Building": {
+            "Body": "Half the cubicles are collapsed. Old Kessler paperwork is piled on almost every desk and a lot of it is stamped URGENT in red. One cubicle has a shift schedule pinned up. A plastic badge is sitting on the desk next to an old coffee cup.",
+            "Actions": [
                 {
-                    "Text": "South",
-                    "Target": "Porter"
+                    "Text": "Grab the keycard",
+                    "Sets": "hasKeycard",
+                    "Message": "You pick it up. The card belonged to someone named MARGARET."
+                }
+            ],
+            "Choices": [
+                { "Text": "Back to the Railway", "Target": "Industrial Railway" },
+                { "Text": "Down the lane to the Military Checkpoint", "Target": "Military Checkpoint" }
+            ]
+        },
+        "Military Checkpoint": {
+            "Body": "A small guardhouse at the base of the radio tower. The radio console is in the corner, still blinking after who knows how long. Empty ration cans are on the desk.",
+            "Scene": "Radio",
+            "Transmissions": [
+                "All personnel, evacuate Sector Seven. Do not go back for your belongings. Transport is waiting at the rally point...",
+                "This is Corporal Reyes, seventh platoon. They went into the lab and never came back up. I'm the last one topside. If anyone's still out there, seal the mag-lock. Seal the mag-lo...",
+                "<em>a slow wet voice, speaking under static, in something that isn't really a language</em>"
+            ],
+            "Choices": [
+                { "Text": "Back to the Factory", "Target": "Abandoned Factory" },
+                { "Text": "Back to the Office Building", "Target": "Office Building" },
+                { "Text": "Down the steps to the Lab Entrance", "Target": "Lab Entrance" }
+            ]
+        },
+        "Lab Entrance": {
+            "Body": "A steel door built into the hillside. The mag-lock panel beside it is blinking red. The door is cold enough that your breath fogs against it, and you're outside.",
+            "Choices": [
+                { "Text": "Back up to the Military Checkpoint", "Target": "Military Checkpoint" },
+                { "Text": "Back to the Warehouse", "Target": "Warehouse" },
+                {
+                    "Text": "Swipe the keycard and open the door",
+                    "Target": "Underground Lab",
+                    "Requires": "hasKeycard",
+                    "LockedMessage": "The mag-lock beeps at you. You need a keycard."
                 }
             ]
         },
-        "Porter": {
-            "Body": "This is Porter College, the trees are nice here too.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Kresge"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Rachel Carson"
-                }
-            ]
-        },
-        "Rachel Carson": {
-            "Body": "Rachel Carson College, more sun and fewer trees.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Porter"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Oakes"
-                }
-            ]
-        },
-        "Oakes": {
-            "Body": "Oakes College, even the buildings have tree bark on them.",
-            "Choices": [
-                {
-                    "Text": "North",
-                    "Target": "Rachel Carson"
-                },
-                {
-                    "Text": "South",
-                    "Target": "Beyond"
-                }
-            ]
-        },
-        "Beyond": {
-            "Body": "Grass, don't forget to check for ticks!"
+        "Underground Lab": {
+            "Body": "The door loudly creaks open. Red emergency lights are flashing down a long hallway. Sealed tanks line both walls. The thing in the closest one turns toward you. Whatever Kessler was doing down here, this is what it was for."
         }
     }
 }
